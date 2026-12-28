@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليلك السياحي في لبنان مع وليد | Your Tour Guide in Lebanon with Walid</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --navy: #0F223D;
+      --gold: #C5A059;
+      --ivory: #F9F8F4;
+    }
+    body {
+      background-color: var(--ivory);
+      color: var(--navy);
+      font-family: 'Cairo', 'Inter', sans-serif;
+    }
+    html[lang="en"] body {
+      font-family: 'Inter', 'Cairo', sans-serif;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#C5A059]/30">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-[#F9F8F4]/95 backdrop-blur border-b border-[#C5A059]/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+      <a href="#hero" class="flex items-center gap-3 shrink-0">
+        <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="29" stroke="#C5A059" stroke-width="2" fill="#0F223D" />
+          <path d="M32 14L40 27H35L43 39H21L29 27H24L32 14Z" fill="#C5A059" />
+          <rect x="30" y="39" width="4" height="9" fill="#F9F8F4" />
+          <circle cx="32" cy="32" r="25" stroke="#C5A059" stroke-width="0.8" stroke-dasharray="3 3" />
+        </svg>
+        <div class="leading-tight">
+          <div id="brandTitle" class="font-extrabold text-base sm:text-lg text-[#0F223D]">لبنان مع وليد</div>
+          <div id="brandSub" class="text-xs text-[#C5A059] font-semibold">دليلك السياحي الخاص</div>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-[#0F223D]">
+        <a href="#guests" data-i18n="navGuests" class="hover:text-[#C5A059] transition">جولات مع الزوار</a>
+        <a href="#gallery" data-i18n="navGallery" class="hover:text-[#C5A059] transition">المعالم والإقامة</a>
+        <a href="#planner" data-i18n="navPlan" class="hover:text-[#C5A059] transition">تواصل وحجز</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button id="langToggle" type="button" class="px-3.5 py-2 rounded-full border border-[#0F223D]/25 text-xs font-bold hover:border-[#C5A059] transition">
+          EN
+        </button>
+        <a href="#planner" data-i18n="ctaPlan" class="px-4 py-2.5 rounded-full bg-[#0F223D] text-[#F9F8F4] text-xs sm:text-sm font-bold hover:bg-[#17335c] transition">
+          احجز الآن
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="hero" class="relative bg-[#0F223D] text-[#F9F8F4] overflow-hidden">
+    <img
+      src="./01_chinese_tourists_blue_waterfalls.jpg"
+      alt="الشلالات الزرقا في لبنان مع وليد والضيوف"
+      class="w-full h-[540px] sm:h-[620px] object-cover object-center opacity-55"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-[#0F223D] via-[#0F223D]/55 to-transparent"></div>
+    <div class="relative -mt-[440px] sm:-mt-[480px] max-w-7xl mx-auto px-4 sm:px-6 pb-20">
+      <div class="max-w-3xl">
+        <span data-i18n="heroBadge" class="inline-block px-4 py-1.5 rounded-full bg-[#C5A059]/25 border border-[#C5A059]/70 text-[#F3D79A] text-xs sm:text-sm font-semibold mb-5">
+          مرافقة شخصية • جولات موثقة • إقامة مختارة
+        </span>
+        <h1 data-i18n="heroTitle" class="text-4xl sm:text-6xl font-extrabold leading-tight mb-4">
+          دليلك السياحي في لبنان مع وليد
+        </h1>
+        <p data-i18n="heroDesc" class="text-lg sm:text-xl text-[#F9F8F4]/95 leading-relaxed mb-8">
+          تجارب حقيقية موثقة مع ضيوفنا من مختلف الدول — من الشلالات الزرقا وبعلبك إلى أرقى الفنادق.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#planner" data-i18n="heroPrimary" class="px-7 py-3.5 rounded-xl bg-[#C5A059] text-[#0F223D] font-extrabold hover:bg-[#d4b372] transition">
+            صمّم رحلتك الخاصة ←
+          </a>
+          <a href="https://wa.me/96171266234?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%88%D9%84%D9%8A%D8%AF%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AC%D9%88%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D9%8A%D8%A9%20%D9%81%D9%8A%20%D9%84%D8%A8%D9%86%D8%A7%D9%86" target="_blank" rel="noopener noreferrer" data-i18n="heroWa" class="px-7 py-3.5 rounded-xl border border-[#F9F8F4]/50 bg-[#0F223D]/70 text-[#F9F8F4] font-bold hover:border-[#C5A059] hover:text-[#C5A059] transition">
+            واتساب مباشر
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Verified Guest Tours -->
+  <section id="guests" class="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+    <div class="mb-10">
+      <p class="text-xs uppercase tracking-widest text-[#C5A059] font-bold mb-2">VERIFIED GUEST MOMENTS</p>
+      <h2 data-i18n="guestsTitle" class="text-3xl sm:text-4xl font-extrabold text-[#0F223D]">لقطات موثقة مع الزوار في لبنان</h2>
+    </div>
+    <div id="guestsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+  </section>
+
+  <!-- Landmarks & Stays -->
+  <section id="gallery" class="bg-[#0F223D] text-[#F9F8F4] py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="mb-10">
+        <p class="text-xs uppercase tracking-widest text-[#C5A059] font-bold mb-2">DESTINATIONS & STAYS</p>
+        <h2 data-i18n="galleryTitle" class="text-3xl sm:text-4xl font-extrabold">المعالم، الطبيعة، وخيارات الإقامة</h2>
+      </div>
+      <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Contact: WhatsApp + Email -->
+  <section id="planner" class="max-w-5xl mx-auto px-4 sm:px-6 py-20">
+    <div class="bg-white rounded-3xl p-6 sm:p-10 border border-[#C5A059]/35 shadow-sm">
+      <h2 data-i18n="planTitle" class="text-2xl sm:text-3xl font-extrabold text-[#0F223D] mb-2">تواصل مع وليد مباشرة (واتساب + بريد إلكتروني)</h2>
+      <p data-i18n="planDesc" class="text-sm text-[#0F223D]/75 mb-6">
+        أرسل تفاصيل رحلتك لتصلني عبر واتساب أو عبر البريد الإلكتروني <strong>walidnijim2@hotmail.com</strong>.
+      </p>
+
+      <form id="contactForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <input id="guestName" type="text" required placeholder="الاسم الكامل / Full Name" class="px-4 py-3 rounded-xl border border-[#0F223D]/20" />
+        <input id="guestEmail" type="email" required placeholder="بريدك الإلكتروني / Your Email" class="px-4 py-3 rounded-xl border border-[#0F223D]/20" />
+        <input id="guestPhone" type="text" placeholder="رقم واتساب / WhatsApp Number" class="px-4 py-3 rounded-xl border border-[#0F223D]/20" />
+        <input id="guestDays" type="text" placeholder="عدد الأيام أو المنطقة / Days or Region" class="px-4 py-3 rounded-xl border border-[#0F223D]/20" />
+        <textarea id="guestMessage" rows="4" required placeholder="اكتب طلبك أو استفسارك..." class="sm:col-span-2 px-4 py-3 rounded-xl border border-[#0F223D]/20"></textarea>
+
+        <button type="submit" data-i18n="sendWa" class="py-3.5 rounded-xl bg-[#0F223D] text-[#C5A059] font-extrabold hover:bg-[#163056] transition">
+          إرسال عبر واتساب (0096171266234)
+        </button>
+        <button id="sendEmailBtn" type="button" data-i18n="sendMail" class="py-3.5 rounded-xl border border-[#0F223D] text-[#0F223D] font-extrabold hover:bg-[#F9F8F4] transition">
+          إرسال عبر البريد الإلكتروني
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#0F223D] text-[#F9F8F4]/85 py-8 border-t border-[#C5A059]/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div>© 2026 دليلك السياحي في لبنان مع وليد — walidnijim2@hotmail.com</div>
+      <div class="flex flex-wrap gap-5">
+        <a href="https://wa.me/96171266234" target="_blank" rel="noopener noreferrer" class="hover:text-[#C5A059]">WhatsApp</a>
+        <a href="https://www.instagram.com/walid_khalid_nagem/" target="_blank" rel="noopener noreferrer" class="hover:text-[#C5A059]">Instagram</a>
+        <a href="https://www.linkedin.com/in/walid-nijim-28a6b121b" target="_blank" rel="noopener noreferrer" class="hover:text-[#C5A059]">LinkedIn</a>
+        <a href="https://www.youtube.com/@WaleedNagem" target="_blank" rel="noopener noreferrer" class="hover:text-[#C5A059]">YouTube</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const WA_NUMBER = '96171266234';
+    const OWNER_EMAIL = 'walidnijim2@hotmail.com';
+
+    const GUEST_ITEMS = [
+      {
+        img: './01_chinese_tourists_blue_waterfalls.jpg',
+        titleAr: 'جولة الشلالات الزرقا مع ضيوف صينيين',
+        titleEn: 'Blue Waterfalls Tour with Chinese Guests',
+        descAr: 'مرافقة ميدانية وتوثيق مباشر عند الشلالات الزرقا مع شرح طبيعي وتنظيمي كامل.',
+        descEn: 'On-site guiding at Blue Waterfalls with full itinerary coordination.'
+      },
+      {
+        img: './02_saudi_visitors_monte_cassino.jpg',
+        titleAr: 'استقبال ضيوف سعوديين أمام فندق مونت كاسينو',
+        titleEn: 'Saudi Guests at Monte Cassino Hotel',
+        descAr: 'تنسيق إقامة واستقبال راقٍ للزوار السعوديين مع متابعة يومية للمسارات.',
+        descEn: 'Tailored hotel arrival and daily concierge support for Saudi visitors.'
+      },
+      {
+        img: './03_gulf_visitors_baalbek.jpg',
+        titleAr: 'جولة قلاع بعلبك مع ضيوف خليجيين',
+        titleEn: 'Baalbek Temples with Gulf Visitors',
+        descAr: 'زيارة تاريخية لمعابد بعلبك مع نقل خاص وتنظيم أوقات التصوير والراحة.',
+        descEn: 'Private heritage tour of Baalbek temples with flexible pacing.'
+      },
+      {
+        img: './04_british_visitors_lebanese_old_town.jpg',
+        titleAr: 'البلدة القديمة في لبنان مع ضيوف أجانب',
+        titleEn: 'Lebanese Old Town with International Guests',
+        descAr: 'جولة ثقافية بين الأزقة الحجرية والمقاهي التراثية تحت العلم اللبناني.',
+        descEn: 'Cultural walk through historic stone streets and local cafes.'
+      }
+    ];
+
+    const GALLERY_ITEMS = [
+      {
+        img: './baalbek.jfif',
+        titleAr: 'معابد بعلبك الأثرية',
+        titleEn: 'Baalbek Roman Temples',
+        descAr: 'إرث معماري ضخم في سهل البقاع.'
+      },
+      {
+        img: './e239727c8918c67ace2c634423cb6df540c1b1f035ca3e24bc91244efc4c76b7.avif',
+        titleAr: 'مغارة جعيتا (معاينة طبيعية)',
+        titleEn: 'Grotto & Cavern Preview',
+        descAr: 'تكوينات صخرية ومياه فيروزية داخل الكهف.'
+      },
+      {
+        img: './daraya.jpg',
+        titleAr: 'إطلالة شتوية جبلية',
+        titleEn: 'Alpine Winter Chalet',
+        descAr: 'أجواء ثلجية وعمارة حجرية خشبية.'
+      },
+      {
+        img: './hotel%20residence.jfif',
+        titleAr: 'إقامة فندقية بحرية',
+        titleEn: 'Coastal Hotel Residence',
+        descAr: 'إطلالة مسائية على الواجهة البحرية.'
+      },
+      {
+        img: './hotel%20room.jfif',
+        titleAr: 'أجنحة وغرف مجهزة',
+        titleEn: 'Curated Guest Suites',
+        descAr: 'راحة وخصوصية للأزواج والعائلات.'
+      },
+      {
+        img: './hotel-du-buet.jpg',
+        titleAr: 'نُزل ومطعم جبلي',
+        titleEn: 'Mountain Lodge & Dining',
+        descAr: 'خيارات ضيافة في المرتفعات.'
+      }
+    ];
+
+    const I18N = {
+      ar: {
+        navGuests: 'جولات مع الزوار', navGallery: 'المعالم والإقامة', navPlan: 'تواصل وحجز',
+        ctaPlan: 'احجز الآن',
+        heroBadge: 'مرافقة شخصية • جولات موثقة • إقامة مختارة',
+        heroTitle: 'دليلك السياحي في لبنان مع وليد',
+        heroDesc: 'تجارب حقيقية موثقة مع ضيوفنا من مختلف الدول — من الشلالات الزرقا وبعلبك إلى أرقى الفنادق.',
+        heroPrimary: 'صمّم رحلتك الخاصة ←', heroWa: 'واتساب مباشر',
+        guestsTitle: 'لقطات موثقة مع الزوار في لبنان',
+        galleryTitle: 'المعالم، الطبيعة، وخيارات الإقامة',
+        planTitle: 'تواصل مع وليد مباشرة (واتساب + بريد إلكتروني)',
+        planDesc: 'أرسل تفاصيل رحلتك لتصلني عبر واتساب أو عبر البريد الإلكتروني walidnijim2@hotmail.com.',
+        sendWa: 'إرسال عبر واتساب (0096171266234)',
+        sendMail: 'إرسال عبر البريد الإلكتروني'
+      },
+      en: {
+        navGuests: 'Guest Tours', navGallery: 'Landmarks & Stays', navPlan: 'Contact & Book',
+        ctaPlan: 'Book Now',
+        heroBadge: 'Personal Escort • Verified Tours • Curated Stays',
+        heroTitle: 'Your Tour Guide in Lebanon with Walid',
+        heroDesc: 'Documented journeys with international guests — from Blue Waterfalls and Baalbek to refined stays.',
+        heroPrimary: 'Design Your Trip →', heroWa: 'Direct WhatsApp',
+        guestsTitle: 'Verified Guest Moments in Lebanon',
+        galleryTitle: 'Landmarks, Nature & Accommodation',
+        planTitle: 'Contact Walid Directly (WhatsApp + Email)',
+        planDesc: 'Send your trip details to reach me on WhatsApp or at walidnijim2@hotmail.com.',
+        sendWa: 'Send via WhatsApp (0096171266234)',
+        sendMail: 'Send via Email'
+      }
+    };
+
+    let currentLang = 'ar';
+
+    function renderAll() {
+      document.getElementById('guestsGrid').innerHTML = GUEST_ITEMS.map(item => `
+        <article class="bg-white rounded-2xl overflow-hidden border border-[#C5A059]/30 shadow-sm">
+          <img src="${item.img}" alt="${currentLang === 'ar' ? item.titleAr : item.titleEn}" class="w-full h-72 object-cover object-top" />
+          <div class="p-5">
+            <h3 class="font-extrabold text-lg text-[#0F223D] mb-1.5">${currentLang === 'ar' ? item.titleAr : item.titleEn}</h3>
+            <p class="text-sm text-[#0F223D]/75 leading-relaxed">${currentLang === 'ar' ? item.descAr : item.descEn}</p>
+          </div>
+        </article>
+      `).join('');
+
+      document.getElementById('galleryGrid').innerHTML = GALLERY_ITEMS.map(item => `
+        <article class="bg-[#162f52] rounded-2xl overflow-hidden border border-[#C5A059]/30">
+          <img src="${item.img}" alt="${currentLang === 'ar' ? item.titleAr : item.titleEn}" class="w-full h-56 object-cover" />
+          <div class="p-5">
+            <h3 class="font-bold text-lg text-[#F3D79A] mb-1">${currentLang === 'ar' ? item.titleAr : item.titleEn}</h3>
+            <p class="text-sm text-[#F9F8F4]/80">${item.descAr}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function buildMessage() {
+      const name = document.getElementById('guestName').value.trim();
+      const email = document.getElementById('guestEmail').value.trim();
+      const phone = document.getElementById('guestPhone').value.trim() || '-';
+      const days = document.getElementById('guestDays').value.trim() || '-';
+      const msg = document.getElementById('guestMessage').value.trim();
+      return {
+        subject: `طلب رحلة سياحية في لبنان - ${name}`,
+        body: [
+          `الاسم: ${name}`,
+          `البريد: ${email}`,
+          `واتساب: ${phone}`,
+          `الأيام/المنطقة: ${days}`,
+          `الرسالة: ${msg}`
+        ].join('\n')
+      };
+    }
+
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = buildMessage();
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(data.body)}`, '_blank', 'noopener,noreferrer');
+    });
+
+    document.getElementById('sendEmailBtn').addEventListener('click', () => {
+      const data = buildMessage();
+      window.location.href = `mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(data.body)}`;
+    });
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langToggle').textContent = currentLang === 'ar' ? 'EN' : 'AR';
+      document.getElementById('brandTitle').textContent = currentLang === 'ar' ? 'لبنان مع وليد' : 'Lebanon with Walid';
+      document.getElementById('brandSub').textContent = currentLang === 'ar' ? 'دليلك السياحي الخاص' : 'Private Tour Guide';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[currentLang][key]) el.textContent = I18N[currentLang][key];
+      });
+      renderAll();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
