@@ -44,11 +44,12 @@
         </div>
       </a>
 
-      <nav class="hidden xl:flex items-center gap-5 text-sm font-semibold text-[#0F223D]">
+      <nav class="hidden xl:flex items-center gap-4 text-sm font-semibold text-[#0F223D]">
         <a href="#about" data-i18n="navAbout" class="hover:text-[#C5A059] transition">من هو وليد</a>
         <a href="#regions" data-i18n="navRegions" class="hover:text-[#C5A059] transition">المناطق</a>
         <a href="#hotels" data-i18n="navHotels" class="hover:text-[#C5A059] transition">الأوتيلات</a>
         <a href="#guests" data-i18n="navGuests" class="hover:text-[#C5A059] transition">جولات الزوار</a>
+        <a href="#visits" data-i18n="navVisits" class="hover:text-[#C5A059] transition">زياراتي الخاصة</a>
         <a href="#world" data-i18n="navWorld" class="hover:text-[#C5A059] transition">لكل العالم</a>
         <a href="#faq" data-i18n="navFaq" class="hover:text-[#C5A059] transition">أسئلة شائعة</a>
         <a href="#planner" data-i18n="navPlan" class="hover:text-[#C5A059] transition">تواصل وحجز</a>
@@ -171,8 +172,20 @@
     </div>
   </section>
 
+  <!-- Walid's Private Visits (NEW SECTION) -->
+  <section id="visits" class="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+    <div class="mb-10">
+      <p class="text-xs uppercase tracking-widest text-[#C5A059] font-bold mb-2">MY PRIVATE VISITS & STORIES</p>
+      <h2 data-i18n="visitsTitle" class="text-3xl sm:text-4xl font-extrabold text-[#0F223D]">يومياتي وزياراتي الخاصة في لبنان</h2>
+      <p data-i18n="visitsDesc" class="text-[#0F223D]/75 mt-2 max-w-2xl">
+        لقطات حقيقية من رحلاتي الشخصية بين الطبيعة، الثلوج، المقاهي التراثية، الساحل، والمطار — لبنان كما أعيشه وأحب أن أشاركه مع ضيوفي.
+      </p>
+    </div>
+    <div id="visitsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
   <!-- All Countries Welcome -->
-  <section id="world" class="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+  <section id="world" class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
     <div class="bg-[#0F223D] text-[#F9F8F4] rounded-3xl p-6 sm:p-10 border border-[#C5A059]/40">
       <div class="max-w-3xl mb-8">
         <p class="text-xs uppercase tracking-widest text-[#C5A059] font-bold mb-2">WORLDWIDE GUESTS</p>
@@ -186,7 +199,7 @@
   </section>
 
   <!-- Trust & FAQ -->
-  <section id="faq" class="max-w-5xl mx-auto px-4 sm:px-6 pb-12">
+  <section id="faq" class="max-w-5xl mx-auto px-4 sm:px-6 py-12">
     <div class="mb-8">
       <p class="text-xs uppercase tracking-widest text-[#C5A059] font-bold mb-2">TRUST & CLARITY</p>
       <h2 data-i18n="faqTitle" class="text-3xl font-extrabold text-[#0F223D]">تفاصيل تهمك قبل الحجز</h2>
@@ -288,26 +301,75 @@
       {
         img: './01_chinese_tourists_blue_waterfalls.png',
         titleAr: 'جولة الشلالات الزرقا مع ضيوف صينيين',
-        titleEn: 'Blue Waterfalls Tour with Chinese Guests',
         descAr: 'مرافقة ميدانية وتوثيق مباشر مع تنظيم كامل للمسار والوقت.'
       },
       {
         img: './02_saudi_visitors_monte_cassino.png',
         titleAr: 'استقبال ضيوف سعوديين',
-        titleEn: 'Saudi Guests Welcome',
         descAr: 'تنسيق وصول وإقامة ومتابعة يومية للمحطات السياحية.'
       },
       {
         img: './03_gulf_visitors_baalbek.png',
         titleAr: 'زيارة معالم بعلبك مع ضيوف خليجيين',
-        titleEn: 'Baalbek Heritage with Gulf Visitors',
         descAr: 'قراءة تاريخية ومعمارية للموقع مع راحة في التنقل.'
       },
       {
         img: './04_british_visitors_lebanese_old_town.png',
         titleAr: 'جولة ثقافية مع ضيوف أجانب',
-        titleEn: 'Cultural Walk with International Guests',
         descAr: 'اكتشاف الأزقة التراثية والحياة اليومية في لبنان.'
+      }
+    ];
+
+    const PRIVATE_VISITS = [
+      {
+        img: './59411755_2233618063423244_76004187946614784_n.jpg',
+        title: 'بين الغابات والطبيعة الخضراء',
+        desc: 'لحظات هدوء وسط الأشجار والمساحات الطبيعية في لبنان.'
+      },
+      {
+        img: './59712000_2233619923423058_5559322611864829952_n.jpg',
+        title: 'طابع كلاسيكي وعمارة حجرية',
+        desc: 'جولة بين التفاصيل الكلاسيكية والمباني الحجرية المميزة.'
+      },
+      {
+        img: './67696583_2386481241470258_729523083106320384_n.jpg',
+        title: 'استراحة في أحد المقاهي التراثية',
+        desc: 'أجواء لبنانية أصيلة تجمع بين الحجر القديم والجلسات الهادئة.'
+      },
+      {
+        img: './151330997_3802935939824774_6231013837346992044_n.jpg',
+        title: 'سحر الثلوج في الجبل',
+        desc: 'مغامرة شتوية على الطرق الجبلية المكسوة بالثلج.'
+      },
+      {
+        img: './171726232_3954099374708429_408638512961555061_n.jpg',
+        title: 'أجواء ممطرة وجولة ساحلية',
+        desc: 'تنقّل خاص ومتابعة للأماكن السياحية في مختلف الفصول.'
+      },
+      {
+        img: './486463605_9509571349161176_4381388051311152605_n.jpg',
+        title: 'استقبال وتوديع في المطار',
+        desc: 'جاهزية كاملة لمرافقة الضيوف منذ لحظة الوصول وحتى المغادرة.'
+      },
+      {
+        img: './490797484_9639979672787009_1065581193280263241_n.jpg',
+        title: 'أمسيات لبنانية بلمسة تراثية',
+        desc: 'لحظات مميزة في أماكن الضيافة والسهرات المحلية.'
+      },
+      {
+        img: './509606696_23930149746676763_7732213098801783045_n.jpg',
+        title: 'جلسات المساء والضيافة الشرقية',
+        desc: 'أطيب الحلويات والسهرات في أجواء مريحة ودافئة.'
+      },
+      {
+        img: './512299004_23931543236537414_334777925183499632_n.jpg',
+        title: 'صيف لبنان والمنتجعات المائية',
+        desc: 'استجمام وأنشطة صيفية مناسبة للشباب والعائلات.'
+      },
+      {
+        img: './762813191_18303279367303701_7174397235173516275_n.jfif',
+        title: 'إطلالة بانورامية على الجبل',
+        desc: 'مشاهد طبيعية مرتفعة تبرز جمال القرى اللبنانية.'
       }
     ];
 
@@ -361,6 +423,16 @@
       </article>
     `).join('');
 
+    document.getElementById('visitsGrid').innerHTML = PRIVATE_VISITS.map(v => `
+      <article class="bg-white rounded-2xl overflow-hidden border border-[#C5A059]/30 shadow-sm">
+        <img src="${v.img}" alt="${v.title}" class="w-full h-64 object-cover object-top" />
+        <div class="p-5">
+          <h3 class="font-extrabold text-lg text-[#0F223D] mb-1">${v.title}</h3>
+          <p class="text-sm text-[#0F223D]/75">${v.desc}</p>
+        </div>
+      </article>
+    `).join('');
+
     function buildMessage() {
       const name = document.getElementById('guestName').value.trim();
       const country = document.getElementById('guestCountry').value || '-';
@@ -394,26 +466,32 @@
 
     const I18N = {
       ar: {
-        navAbout: 'من هو وليد', navRegions: 'المناطق', navHotels: 'الأوتيلات', navGuests: 'جولات الزوار', navWorld: 'لكل العالم', navFaq: 'أسئلة شائعة', navPlan: 'تواصل وحجز',
+        navAbout: 'من هو وليد', navRegions: 'المناطق', navHotels: 'الأوتيلات', navGuests: 'جولات الزوار', navVisits: 'زياراتي الخاصة', navWorld: 'لكل العالم', navFaq: 'أسئلة شائعة', navPlan: 'تواصل وحجز',
         ctaPlan: 'احجز رحلتك', heroBadge: 'رؤية معمارية • معرفة ميدانية • استقبال لكل الجنسيات',
         heroTitle: 'دليلك السياحي في لبنان مع وليد',
         heroDesc: 'مرافقة شخصية يقدّمها مهندس معماري يعرف جغرافيا لبنان وذاكرته عن قرب — من الساحل والآثار إلى الجبال والإقامة المختارة، لضيوف من كل دول العالم.',
         heroPrimary: 'ابدأ تنسيق رحلتك ←', heroWa: 'واتساب مباشر',
         aboutTitle: 'من هو وليد؟ مهندس معماري وصاحب فكرة «دليلك في لبنان مع وليد»',
         regionsTitle: 'المناطق التي نغطيها في لبنان', hotelsTitle: 'الأوتيلات وخيارات الإقامة',
-        guestsTitle: 'توثيق جولات حقيقية مع الزوار', worldTitle: 'نستقبل الزوار من كل دول العالم',
+        guestsTitle: 'توثيق جولات حقيقية مع الزوار',
+        visitsTitle: 'يومياتي وزياراتي الخاصة في لبنان',
+        visitsDesc: 'لقطات حقيقية من رحلاتي الشخصية بين الطبيعة، الثلوج، المقاهي التراثية، الساحل، والمطار — لبنان كما أعيشه وأحب أن أشاركه مع ضيوفي.',
+        worldTitle: 'نستقبل الزوار من كل دول العالم',
         faqTitle: 'تفاصيل تهمك قبل الحجز', planTitle: 'تواصل مع وليد من أي دولة في العالم',
         sendWa: 'إرسال عبر واتساب (0096171266234)', sendMail: 'إرسال عبر البريد الإلكتروني'
       },
       en: {
-        navAbout: 'About Walid', navRegions: 'Regions', navHotels: 'Hotels', navGuests: 'Guest Tours', navWorld: 'Worldwide', navFaq: 'FAQ', navPlan: 'Contact',
+        navAbout: 'About Walid', navRegions: 'Regions', navHotels: 'Hotels', navGuests: 'Guest Tours', navVisits: 'Private Visits', navWorld: 'Worldwide', navFaq: 'FAQ', navPlan: 'Contact',
         ctaPlan: 'Book Trip', heroBadge: 'Architectural Lens • Local Insight • Worldwide Guests',
         heroTitle: 'Your Tour Guide in Lebanon with Walid',
         heroDesc: 'Personal guiding by an architect who knows Lebanon’s landscapes, heritage, and stays — welcoming travelers from every country.',
         heroPrimary: 'Plan Your Trip →', heroWa: 'Direct WhatsApp',
         aboutTitle: 'Who is Walid? Architect & Creator of “Guide in Lebanon with Walid”',
         regionsTitle: 'Regions We Cover in Lebanon', hotelsTitle: 'Hotels & Stays',
-        guestsTitle: 'Verified Guest Moments', worldTitle: 'Welcoming Travelers From Every Country',
+        guestsTitle: 'Verified Guest Moments',
+        visitsTitle: 'My Private Visits & Stories in Lebanon',
+        visitsDesc: 'Real moments from my personal trips across nature, snow, heritage cafes, coast, and airport — Lebanon as I live it.',
+        worldTitle: 'Welcoming Travelers From Every Country',
         faqTitle: 'Good to Know Before Booking', planTitle: 'Contact Walid From Anywhere in the World',
         sendWa: 'Send via WhatsApp (0096171266234)', sendMail: 'Send via Email'
       }
