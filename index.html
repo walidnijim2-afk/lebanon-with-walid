@@ -34,7 +34,7 @@
       <a href="#hero" class="flex items-center gap-3 shrink-0">
         <img
           src="./DALEEL%20SEYAHI%20MA3%20WALID.jpeg"
-          onerror="this.src='./walid%20with%20tourist.png'"
+          data-fallback="./walid%20with%20tourist.png"
           alt="دليلك السياحي في لبنان مع وليد"
           class="w-12 h-12 rounded-full object-cover object-top border-2 border-[#C5A059] shrink-0"
         />
@@ -70,6 +70,7 @@
   <section id="hero" class="relative bg-[#0F223D] text-[#F9F8F4] overflow-hidden">
     <img
       src="./01_chinese_tourists_blue_waterfalls.png"
+      data-fallback="./DALEEL%20SEYAHI%20MA3%20WALID.jpeg"
       alt="الشلالات الزرقا في لبنان مع وليد والضيوف"
       class="w-full h-[560px] sm:h-[640px] object-cover object-center opacity-50"
     />
@@ -103,9 +104,10 @@
       <div class="lg:col-span-5">
         <img
           src="./walid%20with%20tourist.png"
-          onerror="this.src='./DALEEL%20SEYAHI%20MA3%20WALID.jpeg'"
+          data-fallback="./DALEEL%20SEYAHI%20MA3%20WALID.jpeg"
           alt="المهندس وليد نجم مع زوار في لبنان"
-          class="w-full h-80 sm:h-96 object-cover object-top rounded-2xl border border-[#C5A059]/40"
+          class="w-full h-80 sm:h-96 object-cover object-top rounded-2xl border border-[#C5A059]/40 cursor-pointer"
+          onclick="openLightbox(this.src, this.alt)"
         />
       </div>
       <div class="lg:col-span-7 space-y-4">
@@ -172,7 +174,7 @@
     </div>
   </section>
 
-  <!-- Walid's Private Visits (NEW SECTION) -->
+  <!-- Walid's Private Visits -->
   <section id="visits" class="max-w-7xl mx-auto px-4 sm:px-6 py-20">
     <div class="mb-10">
       <p class="text-xs uppercase tracking-widest text-[#C5A059] font-bold mb-2">MY PRIVATE VISITS & STORIES</p>
@@ -255,9 +257,10 @@
         <div class="flex items-center gap-4">
           <img
             src="./walid%20with%20tourist.png"
-            onerror="this.src='./DALEEL%20SEYAHI%20MA3%20WALID.jpeg'"
+            data-fallback="./DALEEL%20SEYAHI%20MA3%20WALID.jpeg"
             alt="وليد نجم"
-            class="w-20 h-20 rounded-2xl object-cover object-top border-2 border-[#C5A059] shrink-0"
+            class="w-20 h-20 rounded-2xl object-cover object-top border-2 border-[#C5A059] shrink-0 cursor-pointer"
+            onclick="openLightbox(this.src, this.alt)"
           />
           <div>
             <div class="font-extrabold text-lg text-[#F3D79A]">م. وليد نجم — دليلك السياحي في لبنان</div>
@@ -278,99 +281,107 @@
     </div>
   </footer>
 
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm items-center justify-center p-4" onclick="closeLightbox()">
+    <div class="max-w-4xl w-full bg-[#0F223D] border border-[#C5A059]/40 rounded-2xl overflow-hidden" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between px-5 py-3 border-b border-[#C5A059]/20 text-[#F9F8F4]">
+        <div id="lightboxCaption" class="font-bold text-sm sm:text-base text-[#F3D79A]"></div>
+        <button type="button" onclick="closeLightbox()" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold">إغلاق ✕</button>
+      </div>
+      <div class="bg-black flex items-center justify-center">
+        <img id="lightboxImg" src="" alt="" class="max-h-[78vh] w-auto object-contain" />
+      </div>
+    </div>
+  </div>
+
   <script>
     const WA_NUMBER = '96171266234';
     const OWNER_EMAIL = 'walidnijim2@hotmail.com';
+    const CACHE_BUST = 'v=' + Date.now().toString().slice(-6);
+
+    function withCacheBust(path) {
+      return path.includes('?') ? `${path}&${CACHE_BUST}` : `${path}?${CACHE_BUST}`;
+    }
+
+    function openLightbox(src, caption) {
+      const modal = document.getElementById('lightboxModal');
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCaption').textContent = caption || '';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function bindImageFallbacks() {
+      document.querySelectorAll('img[data-fallback]').forEach(img => {
+        img.addEventListener('error', function onError() {
+          const fallback = img.getAttribute('data-fallback');
+          if (fallback && img.dataset.fallbackApplied !== '1') {
+            img.dataset.fallbackApplied = '1';
+            img.src = withCacheBust(fallback);
+          }
+        }, { once: true });
+      });
+    }
 
     const REGIONS_DATA = [
-      { img: './khalij%20jounieh%202.jfif', title: 'جونية والساحل الشمالي', desc: 'خليج بحري، إطلالات جبلية، وتنقل سهل نحو المناطق المجاورة.' },
-      { img: './baalbak.jfif', title: 'بعلبك والبقاع', desc: 'عظمة العمارة الرومانية والمعالم التاريخية المفتوحة.' },
-      { img: './shallalt%20zarka.jfif', title: 'الشلالات الزرقا والطبيعة', desc: 'مسارات مائية ومشاهد طبيعية مناسبة للتصوير والاستجمام.' },
-      { img: './saida%20kal3a.jfif', title: 'صيدا والجنوب', desc: 'قلعة بحرية، أسواق تقليدية، وذاكرة ساحلية أصيلة.' },
-      { img: './daraya.jpg', title: 'المرتفعات والشتاء', desc: 'أجواء جبلية باردة وعمارة حجرية خشبية في المواسم المناسبة.' },
-      { img: './04_british_visitors_lebanese_old_town.png', title: 'البلدات القديمة والتراث', desc: 'أزقة حجرية، تفاصيل معمارية محلية، ومقاهٍ شعبية.' }
+      { img: './khalij%20jounieh%202.jfif', fallback: './DALEEL%20SEYAHI%20MA3%20WALID.jpeg', title: 'جونية والساحل الشمالي', desc: 'خليج بحري، إطلالات جبلية، وتنقل سهل نحو المناطق المجاورة.' },
+      { img: './baalbak.jfif', fallback: './03_gulf_visitors_baalbek.png', title: 'بعلبك والبقاع', desc: 'عظمة العمارة الرومانية والمعالم التاريخية المفتوحة.' },
+      { img: './shallalt%20zarka.jfif', fallback: './01_chinese_tourists_blue_waterfalls.png', title: 'الشلالات الزرقا والطبيعة', desc: 'مسارات مائية ومشاهد طبيعية مناسبة للتصوير والاستجمام.' },
+      { img: './saida%20kal3a.jfif', fallback: './04_british_visitors_lebanese_old_town.png', title: 'صيدا والجنوب', desc: 'قلعة بحرية، أسواق تقليدية، وذاكرة ساحلية أصيلة.' },
+      { img: './daraya.jpg', fallback: './151330997_3802935939824774_6231013837346992044_n.jpg', title: 'المرتفعات والشتاء', desc: 'أجواء جبلية باردة وعمارة حجرية خشبية في المواسم المناسبة.' },
+      { img: './04_british_visitors_lebanese_old_town.png', fallback: './DALEEL%20SEYAHI%20MA3%20WALID.jpeg', title: 'البلدات القديمة والتراث', desc: 'أزقة حجرية، تفاصيل معمارية محلية، ومقاهٍ شعبية.' }
     ];
 
     const HOTELS_DATA = [
-      { img: './hotel%20residence.jfif', title: 'إقامة فندقية بحرية', desc: 'مناسبة لمن يفضّل قرب الواجهة البحرية والإطلالات المسائية.' },
-      { img: './hotel%20room.jfif', title: 'أجنحة وغرف مجهزة', desc: 'خيارات عملية ومريحة للأزواج والزوار المنفردين.' },
-      { img: './hotel-du-buet.jpg', title: 'نُزل ومطاعم جبلية', desc: 'تجربة هادئة وسط المرتفعات مع تنسيق مسبق حسب الموسم.' }
+      { img: './hotel%20residence.jfif', fallback: './khalij%20jounieh%202.jfif', title: 'إقامة فندقية بحرية', desc: 'مناسبة لمن يفضّل قرب الواجهة البحرية والإطلالات المسائية.' },
+      { img: './hotel%20room.jfif', fallback: './DALEEL%20SEYAHI%20MA3%20WALID.jpeg', title: 'أجنحة وغرف مجهزة', desc: 'خيارات عملية ومريحة للأزواج والزوار المنفردين.' },
+      { img: './hotel-du-buet.jpg', fallback: './daraya.jpg', title: 'نُزل ومطاعم جبلية', desc: 'تجربة هادئة وسط المرتفعات مع تنسيق مسبق حسب الموسم.' }
     ];
 
     const GUEST_ITEMS = [
       {
         img: './01_chinese_tourists_blue_waterfalls.png',
+        fallback: './shallalt%20zarka.jfif',
         titleAr: 'جولة الشلالات الزرقا مع ضيوف صينيين',
         descAr: 'مرافقة ميدانية وتوثيق مباشر مع تنظيم كامل للمسار والوقت.'
       },
       {
         img: './02_saudi_visitors_monte_cassino.png',
+        fallback: './khalij%20jounieh%202.jfif',
         titleAr: 'استقبال ضيوف سعوديين',
         descAr: 'تنسيق وصول وإقامة ومتابعة يومية للمحطات السياحية.'
       },
       {
         img: './03_gulf_visitors_baalbek.png',
+        fallback: './baalbak.jfif',
         titleAr: 'زيارة معالم بعلبك مع ضيوف خليجيين',
         descAr: 'قراءة تاريخية ومعمارية للموقع مع راحة في التنقل.'
       },
       {
         img: './04_british_visitors_lebanese_old_town.png',
+        fallback: './saida%20kal3a.jfif',
         titleAr: 'جولة ثقافية مع ضيوف أجانب',
         descAr: 'اكتشاف الأزقة التراثية والحياة اليومية في لبنان.'
       }
     ];
 
     const PRIVATE_VISITS = [
-      {
-        img: './59411755_2233618063423244_76004187946614784_n.jpg',
-        title: 'بين الغابات والطبيعة الخضراء',
-        desc: 'لحظات هدوء وسط الأشجار والمساحات الطبيعية في لبنان.'
-      },
-      {
-        img: './59712000_2233619923423058_5559322611864829952_n.jpg',
-        title: 'طابع كلاسيكي وعمارة حجرية',
-        desc: 'جولة بين التفاصيل الكلاسيكية والمباني الحجرية المميزة.'
-      },
-      {
-        img: './67696583_2386481241470258_729523083106320384_n.jpg',
-        title: 'استراحة في أحد المقاهي التراثية',
-        desc: 'أجواء لبنانية أصيلة تجمع بين الحجر القديم والجلسات الهادئة.'
-      },
-      {
-        img: './151330997_3802935939824774_6231013837346992044_n.jpg',
-        title: 'سحر الثلوج في الجبل',
-        desc: 'مغامرة شتوية على الطرق الجبلية المكسوة بالثلج.'
-      },
-      {
-        img: './171726232_3954099374708429_408638512961555061_n.jpg',
-        title: 'أجواء ممطرة وجولة ساحلية',
-        desc: 'تنقّل خاص ومتابعة للأماكن السياحية في مختلف الفصول.'
-      },
-      {
-        img: './486463605_9509571349161176_4381388051311152605_n.jpg',
-        title: 'استقبال وتوديع في المطار',
-        desc: 'جاهزية كاملة لمرافقة الضيوف منذ لحظة الوصول وحتى المغادرة.'
-      },
-      {
-        img: './490797484_9639979672787009_1065581193280263241_n.jpg',
-        title: 'أمسيات لبنانية بلمسة تراثية',
-        desc: 'لحظات مميزة في أماكن الضيافة والسهرات المحلية.'
-      },
-      {
-        img: './509606696_23930149746676763_7732213098801783045_n.jpg',
-        title: 'جلسات المساء والضيافة الشرقية',
-        desc: 'أطيب الحلويات والسهرات في أجواء مريحة ودافئة.'
-      },
-      {
-        img: './512299004_23931543236537414_334777925183499632_n.jpg',
-        title: 'صيف لبنان والمنتجعات المائية',
-        desc: 'استجمام وأنشطة صيفية مناسبة للشباب والعائلات.'
-      },
-      {
-        img: './762813191_18303279367303701_7174397235173516275_n.jfif',
-        title: 'إطلالة بانورامية على الجبل',
-        desc: 'مشاهد طبيعية مرتفعة تبرز جمال القرى اللبنانية.'
-      }
+      { img: './59411755_2233618063423244_76004187946614784_n.jpg', fallback: './walid%20with%20tourist.png', title: 'بين الغابات والطبيعة الخضراء', desc: 'لحظات هدوء وسط الأشجار والمساحات الطبيعية في لبنان.' },
+      { img: './59712000_2233619923423058_5559322611864829952_n.jpg', fallback: './walid%20with%20tourist.png', title: 'طابع كلاسيكي وعمارة حجرية', desc: 'جولة بين التفاصيل الكلاسيكية والمباني الحجرية المميزة.' },
+      { img: './67696583_2386481241470258_729523083106320384_n.jpg', fallback: './walid%20with%20tourist.png', title: 'استراحة في أحد المقاهي التراثية', desc: 'أجواء لبنانية أصيلة تجمع بين الحجر القديم والجلسات الهادئة.' },
+      { img: './151330997_3802935939824774_6231013837346992044_n.jpg', fallback: './daraya.jpg', title: 'سحر الثلوج في الجبل', desc: 'مغامرة شتوية على الطرق الجبلية المكسوة بالثلج.' },
+      { img: './171726232_3954099374708429_408638512961555061_n.jpg', fallback: './khalij%20jounieh%202.jfif', title: 'أجواء ممطرة وجولة ساحلية', desc: 'تنقّل خاص ومتابعة للأماكن السياحية في مختلف الفصول.' },
+      { img: './486463605_9509571349161176_4381388051311152605_n.jpg', fallback: './walid%20with%20tourist.png', title: 'استقبال وتوديع في المطار', desc: 'جاهزية كاملة لمرافقة الضيوف منذ لحظة الوصول وحتى المغادرة.' },
+      { img: './490797484_9639979672787009_1065581193280263241_n.jpg', fallback: './walid%20with%20tourist.png', title: 'أمسيات لبنانية بلمسة تراثية', desc: 'لحظات مميزة في أماكن الضيافة والسهرات المحلية.' },
+      { img: './509606696_23930149746676763_7732213098801783045_n.jpg', fallback: './walid%20with%20tourist.png', title: 'جلسات المساء والضيافة الشرقية', desc: 'أطيب الحلويات والسهرات في أجواء مريحة ودافئة.' },
+      { img: './512299004_23931543236537414_334777925183499632_n.jpg', fallback: './01_chinese_tourists_blue_waterfalls.png', title: 'صيف لبنان والمنتجعات المائية', desc: 'استجمام وأنشطة صيفية مناسبة للشباب والعائلات.' },
+      { img: './762813191_18303279367303701_7174397235173516275_n.jfif', fallback: './walid%20with%20tourist.png', title: 'إطلالة بانورامية على الجبل', desc: 'مشاهد طبيعية مرتفعة تبرز جمال القرى اللبنانية.' }
     ];
 
     const COUNTRIES = [
@@ -395,7 +406,7 @@
 
     document.getElementById('regionsGrid').innerHTML = REGIONS_DATA.map(r => `
       <article class="bg-[#162f52] rounded-2xl overflow-hidden border border-[#C5A059]/30">
-        <img src="${r.img}" alt="${r.title}" class="w-full h-52 object-cover" />
+        <img src="${withCacheBust(r.img)}" data-fallback="${r.fallback}" alt="${r.title}" class="w-full h-52 object-cover cursor-pointer" onclick="openLightbox(this.src, this.alt)" />
         <div class="p-5">
           <h3 class="font-bold text-lg text-[#F3D79A] mb-1">${r.title}</h3>
           <p class="text-sm text-[#F9F8F4]/80">${r.desc}</p>
@@ -405,7 +416,7 @@
 
     document.getElementById('hotelsGrid').innerHTML = HOTELS_DATA.map(h => `
       <article class="bg-white rounded-2xl overflow-hidden border border-[#C5A059]/30 shadow-sm">
-        <img src="${h.img}" alt="${h.title}" class="w-full h-56 object-cover" />
+        <img src="${withCacheBust(h.img)}" data-fallback="${h.fallback}" alt="${h.title}" class="w-full h-56 object-cover cursor-pointer" onclick="openLightbox(this.src, this.alt)" />
         <div class="p-5">
           <h3 class="font-extrabold text-lg text-[#0F223D] mb-1">${h.title}</h3>
           <p class="text-sm text-[#0F223D]/75">${h.desc}</p>
@@ -415,7 +426,7 @@
 
     document.getElementById('guestsGrid').innerHTML = GUEST_ITEMS.map(item => `
       <article class="bg-[#F9F8F4] rounded-2xl overflow-hidden border border-[#C5A059]/30">
-        <img src="${item.img}" alt="${item.titleAr}" class="w-full h-64 object-cover object-top" />
+        <img src="${withCacheBust(item.img)}" data-fallback="${item.fallback}" alt="${item.titleAr}" class="w-full h-64 object-cover object-top cursor-pointer" onclick="openLightbox(this.src, this.alt)" />
         <div class="p-5">
           <h3 class="font-extrabold text-lg text-[#0F223D] mb-1">${item.titleAr}</h3>
           <p class="text-sm text-[#0F223D]/75">${item.descAr}</p>
@@ -425,13 +436,15 @@
 
     document.getElementById('visitsGrid').innerHTML = PRIVATE_VISITS.map(v => `
       <article class="bg-white rounded-2xl overflow-hidden border border-[#C5A059]/30 shadow-sm">
-        <img src="${v.img}" alt="${v.title}" class="w-full h-64 object-cover object-top" />
+        <img src="${withCacheBust(v.img)}" data-fallback="${v.fallback}" alt="${v.title}" class="w-full h-64 object-cover object-top cursor-pointer" onclick="openLightbox(this.src, this.alt)" />
         <div class="p-5">
           <h3 class="font-extrabold text-lg text-[#0F223D] mb-1">${v.title}</h3>
           <p class="text-sm text-[#0F223D]/75">${v.desc}</p>
         </div>
       </article>
     `).join('');
+
+    bindImageFallbacks();
 
     function buildMessage() {
       const name = document.getElementById('guestName').value.trim();
