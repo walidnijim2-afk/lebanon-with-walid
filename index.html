@@ -67,33 +67,47 @@
   </header>
 
   <!-- Hero -->
-  <section id="hero" class="relative bg-[#0F223D] text-[#F9F8F4] overflow-hidden">
+  <section id="hero" class="relative bg-[#0F223D] text-[#F9F8F4] overflow-hidden min-h-[600px] sm:min-h-[680px] flex items-center justify-center">
     <img
       src="./01_chinese_tourists_blue_waterfalls.png"
       data-fallback="./171726232_3954099374708429_408638512961555061_n.jpeg"
       alt="الشلالات الزرقا في لبنان مع وليد والضيوف"
-      class="w-full h-[560px] sm:h-[640px] object-cover object-center opacity-50"
+      class="absolute inset-0 w-full h-full object-cover object-center opacity-45"
     />
-    <div class="absolute inset-0 bg-gradient-to-t from-[#0F223D] via-[#0F223D]/60 to-[#0F223D]/30"></div>
-    <div class="relative -mt-[460px] sm:-mt-[500px] max-w-7xl mx-auto px-4 sm:px-6 pb-20">
-      <div class="max-w-3xl">
-        <span data-i18n="heroBadge" class="inline-block px-4 py-1.5 rounded-full bg-[#C5A059]/25 border border-[#C5A059]/70 text-[#F3D79A] text-xs sm:text-sm font-semibold mb-5">
-          رؤية معمارية • مطاعم وضيافة • استقبال لكل الجنسيات
-        </span>
-        <h1 data-i18n="heroTitle" class="text-4xl sm:text-6xl font-extrabold leading-tight mb-4">
-          دليلك السياحي في لبنان مع وليد
-        </h1>
-        <p data-i18n="heroDesc" class="text-lg sm:text-xl text-[#F9F8F4]/95 leading-relaxed mb-8">
-          مرافقة شخصية يقدّمها مهندس معماري يعرف جغرافيا لبنان وذاكرته عن قرب — من الساحل والآثار إلى الجبال، أرقى المطاعم، والإقامة المختارة.
+    <div class="absolute inset-0 bg-gradient-to-t from-[#0F223D] via-[#0F223D]/65 to-[#0F223D]/40"></div>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-16 text-center flex flex-col items-center">
+      <span data-i18n="heroBadge" class="inline-block px-5 py-1.5 rounded-full bg-[#C5A059]/25 border border-[#C5A059]/70 text-[#F3D79A] text-xs sm:text-sm font-semibold mb-6">
+        رؤية معمارية • مطاعم وضيافة • استقبال لكل الجنسيات
+      </span>
+
+      <h1 data-i18n="heroTitle" class="text-4xl sm:text-6xl font-extrabold leading-tight text-white mb-5 drop-shadow-md">
+        دليلك السياحي في لبنان مع وليد
+      </h1>
+
+      <!-- Featured Center White Banner -->
+      <div class="w-full max-w-4xl mx-auto my-4 p-6 sm:p-8 rounded-2xl bg-[#0F223D]/65 backdrop-blur-md border border-white/25 shadow-2xl">
+        <h2 data-i18n="heroOfferTitle" class="text-xl sm:text-3xl font-extrabold text-white leading-snug mb-3">
+          هل تخطط لزيارة لبنان وتبحث عن رحلة منظمة بلا عناء؟
+        </h2>
+        <p data-i18n="heroOfferDesc" class="text-base sm:text-xl font-semibold text-white/95 leading-relaxed">
+          دع التخطيط علينا من الألف إلى الياء — استقبال وتأمين سيارة، حجوزات فنادق وأوتيلات، ترشيح وحجز أرقى المطاعم، وتنظيم أي طلب خاص تحتاجه لتستمتع بكل لحظة في لبنان.
         </p>
-        <div class="flex flex-wrap gap-4">
-          <a href="#planner" data-i18n="heroPrimary" class="px-7 py-3.5 rounded-xl bg-[#C5A059] text-[#0F223D] font-extrabold hover:bg-[#d4b372] transition">
-            ابدأ تنسيق رحلتك ←
-          </a>
-          <a href="https://wa.me/96171266234?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%88%D9%84%D9%8A%D8%AF%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AA%D9%86%D8%B3%D9%8A%D9%82%20%D8%B1%D8%AD%D9%84%D8%A9%20%D8%B3%D9%8A%D8%A7%D8%AD%D9%8A%D8%A9%20%D9%81%D9%8A%20%D9%84%D8%A8%D9%86%D8%A7%D9%86" target="_blank" rel="noopener noreferrer" data-i18n="heroWa" class="px-7 py-3.5 rounded-xl border border-[#F9F8F4]/50 bg-[#0F223D]/70 text-[#F9F8F4] font-bold hover:border-[#C5A059] hover:text-[#C5A059] transition">
-            واتساب مباشر
-          </a>
+        <div class="mt-5 flex flex-wrap justify-center gap-2.5 text-xs sm:text-sm font-bold text-[#F3D79A]">
+          <span class="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20" data-i18n="svcCar">حجز سيارة ومرافقة خاصة</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20" data-i18n="svcHotel">حجوزات فنادق وأوتيلات</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20" data-i18n="svcDining">أرقى المطاعم والجلسات</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20" data-i18n="svcCustom">تنفيذ كافة الطلبات الخاصة</span>
         </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 mt-8">
+        <a href="#planner" data-i18n="heroPrimary" class="px-8 py-3.5 rounded-xl bg-[#C5A059] text-[#0F223D] font-extrabold text-base hover:bg-[#d4b372] transition shadow-lg">
+          ابدأ تنسيق رحلتك ←
+        </a>
+        <a href="https://wa.me/96171266234?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%88%D9%84%D9%8A%D8%AF%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AA%D9%86%D8%B3%D9%8A%D9%82%20%D8%B1%D8%AD%D9%84%D8%A9%20%D8%B3%D9%8A%D8%A7%D8%AD%D9%8A%D8%A9%20%D9%81%D9%8A%20%D9%84%D8%A8%D9%86%D8%A7%D9%86" target="_blank" rel="noopener noreferrer" data-i18n="heroWa" class="px-8 py-3.5 rounded-xl border border-white/60 bg-[#0F223D]/70 text-white font-bold text-base hover:border-[#C5A059] hover:text-[#C5A059] transition">
+          واتساب مباشر
+        </a>
       </div>
     </div>
   </section>
@@ -511,7 +525,9 @@
         navAbout: 'من هو وليد', navRegions: 'المناطق', navDining: 'المطاعم والأكل', navHotels: 'الأوتيلات', navGuests: 'جولات الزوار', navVisits: 'زياراتي الخاصة', navWorld: 'لكل العالم', navPlan: 'تواصل وحجز',
         ctaPlan: 'احجز رحلتك', heroBadge: 'رؤية معمارية • مطاعم وضيافة • استقبال لكل الجنسيات',
         heroTitle: 'دليلك السياحي في لبنان مع وليد',
-        heroDesc: 'مرافقة شخصية يقدّمها مهندس معماري يعرف جغرافيا لبنان وذاكرته عن قرب — من الساحل والآثار إلى الجبال، أرقى المطاعم، والإقامة المختارة.',
+        heroOfferTitle: 'هل تخطط لزيارة لبنان وتبحث عن رحلة منظمة بلا عناء؟',
+        heroOfferDesc: 'دع التخطيط علينا من الألف إلى الياء — استقبال وتأمين سيارة، حجوزات فنادق وأوتيلات، ترشيح وحجز أرقى المطاعم، وتنظيم أي طلب خاص تحتاجه لتستمتع بكل لحظة في لبنان.',
+        svcCar: 'حجز سيارة ومرافقة خاصة', svcHotel: 'حجوزات فنادق وأوتيلات', svcDining: 'أرقى المطاعم والجلسات', svcCustom: 'تنفيذ كافة الطلبات الخاصة',
         heroPrimary: 'ابدأ تنسيق رحلتك ←', heroWa: 'واتساب مباشر',
         aboutTitle: 'من هو وليد؟ مهندس معماري وصاحب فكرة «دليلك في لبنان مع وليد»',
         regionsTitle: 'المناطق التي نغطيها في لبنان',
@@ -529,7 +545,9 @@
         navAbout: 'About Walid', navRegions: 'Regions', navDining: 'Dining', navHotels: 'Hotels', navGuests: 'Guest Tours', navVisits: 'Private Visits', navWorld: 'Worldwide', navPlan: 'Contact',
         ctaPlan: 'Book Trip', heroBadge: 'Architectural Lens • Restaurants & Dining • Worldwide Guests',
         heroTitle: 'Your Tour Guide in Lebanon with Walid',
-        heroDesc: 'Personal guiding by an architect who knows Lebanon’s landscapes, heritage, restaurants, and stays — welcoming travelers worldwide.',
+        heroOfferTitle: 'Planning a visit to Lebanon and looking for a seamless, stress-free trip?',
+        heroOfferDesc: 'Leave the planning to us from A to Z — airport pickup & private car, hotel reservations, top restaurant bookings, and any special request so you can enjoy every moment in Lebanon.',
+        svcCar: 'Private Car & Guiding', svcHotel: 'Hotel Reservations', svcDining: 'Curated Restaurants', svcCustom: 'Custom Special Requests',
         heroPrimary: 'Plan Your Trip →', heroWa: 'Direct WhatsApp',
         aboutTitle: 'Who is Walid? Architect & Creator of “Guide in Lebanon with Walid”',
         regionsTitle: 'Regions We Cover in Lebanon',
@@ -561,3 +579,9 @@
   </script>
 </body>
 </html>
+```[cite: 6]
+
+### خطوة سريعة للرفع على GitHub:
+1. في صفحة `index.html` على GitHub التي فتحتها قبل قليل، اضغط على **أيقونة القلم (Edit this file)** في الأعلى يميناً[cite: 5].
+2. حدد الكود القديم بالكامل (**Ctrl + A**) واحذفه، ثم الصق الكود الجديد (**Ctrl + V**).
+3. اضغط زر **Commit changes** الأخضر، وبعد دقيقة افتح رابط منصتك واضغط **Ctrl + F5** لمشاهدة الشكل الجديد.
